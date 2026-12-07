@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <title>긴자 3인 숙소 · 12/27–12/29</title>
+  <meta name="description" content="도쿄 긴자, 성인 3명이 한 방에 묵을 수 있는 호텔 — 아고다·여기어때·야놀자·Booking 실제 가격 비교" />
+  <meta property="og:title" content="긴자 3인 숙소 · 12/27–12/29" />
+  <meta property="og:description" content="성인 3명 한 방 기준, 4개 예약 사이트 실제 가격 비교 + 지도" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b0b0f'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'%3E3%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-view="list">
+  <header class="appbar">
+    <div class="appbar__row">
+      <div>
+        <h1 class="appbar__title">긴자 3인 숙소</h1>
+        <p class="appbar__trip" id="trip"></p>
+      </div>
+      <div class="seg" role="tablist" aria-label="보기 전환">
+        <button class="seg__btn is-on" data-view="list" role="tab">목록</button>
+        <button class="seg__btn" data-view="map" role="tab">지도</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="chips">
+        <button class="chip is-on" data-f="avail">예약 가능만</button>
+        <button class="chip" data-f="budget">1박 50만↓</button>
+        <button class="chip" data-f="beds3">침대 3개</button>
+      </div>
+      <label class="sort">
+        <select id="sort" aria-label="정렬">
+          <option value="price">최저가순</option>
+          <option value="rec">추천순</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="list" id="list-pane">
+      <div class="summary" id="summary"></div>
+      <ol class="cards" id="cards"></ol>
+      <section class="two" id="two"></section>
+      <section class="note">
+        <h2>가격은 이렇게 확인했어요</h2>
+        <ul>
+          <li>각 사이트에서 <b>12/27 체크인 · 12/29 체크아웃 · 성인 3명 · 객실 1개</b>로 실제 예약 화면을 열고, <b>3명이 한 방에 묵을 수 있는 객실</b> 중 가장 싼 요금을 가져왔습니다. 방 2개로 나눠 파는 상품과 정원 초과 객실은 뺐습니다.</li>
+          <li>금액은 세금·수수료 포함 <b>1박 기준</b>입니다(Booking은 2박 총액을 2로 나눔). 현지 숙박세(1인 1박 ¥200 안팎)는 현장에서 따로 낼 수 있습니다.</li>
+          <li>쿠폰·회원가는 바뀔 수 있으니 예약 직전에 한 번 더 확인하세요.</li>
+        </ul>
+        <p class="note__time" id="checked"></p>
+      </section>
+    </section>
+
+    <section class="map" id="map-pane" aria-label="지도">
+      <div id="map" class="map__canvas"></div>
+      <div class="sheet" id="sheet" hidden></div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/hotels.js"></script>
+  <script src="js/prices.js"></script>
+  <script src="js/two-rooms.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
